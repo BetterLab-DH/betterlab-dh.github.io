@@ -154,3 +154,12 @@ dialog#bio .x{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 @media(prefers-reduced-motion:no-preference){dialog#bio[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}}
 @media(max-width:600px){.bio-in{grid-template-columns:minmax(0,1fr);padding:28px 22px}.bio-in .av{max-width:140px}}
 dialog#bio{max-height:calc(100vh - 32px);overflow:auto}
+/* large logo in banners */
+.hero .scene{opacity:.45}
+.hero-logo{display:block;width:min(400px,100%);height:auto;justify-self:center;position:relative;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4))}
+.hero.small .wrap{grid-template-columns:minmax(0,1fr) auto}
+.hero.small .hero-logo{width:190px}
+@media(prefers-reduced-motion:no-preference){.hero-logo{animation:rise .8s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}}
+@media(max-width:860px){.hero-logo{width:min(240px,60vw);justify-self:start}.hero.small .hero-logo{display:none}.hero.small .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-bottom:40px}.hero .scene{opacity:.3}}
+.hero.small .scene{opacity:.45}
+@media(max-width:860px){.hero .wrap:has(.tagline){grid-template-columns:minmax(0,1fr)}.hero .scene,.hero.small .scene{opacity:.3}}
