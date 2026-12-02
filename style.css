@@ -118,3 +118,7 @@ p{margin:0 0 14px;max-width:68ch}
 .av.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .sel{font:inherit;font-size:16px;min-height:46px;padding:0 40px 0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .list .m b{color:var(--ink);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--soft);color:var(--sea);font-weight:700;text-decoration:none}
+.tabs a:hover{background:var(--sea);color:#fff}
+.rsec+.rsec{margin-top:56px}
