@@ -4,20 +4,34 @@ const here=(location.pathname.split('/').pop()||'index.html');
 const h=document.getElementById('site-h'),f=document.getElementById('site-f');
 if(h)h.innerHTML=`<div class="bar"><a class="brand" href="index.html"><img src="logo.png" alt="">Better Lab</a><nav class="nav" aria-label="Main">${pages.map(([u,t])=>`<a href="${u}"${u==here?' aria-current="page"':''}>${t}</a>`).join('')}<a class="give" href="get-involved.html#donate">Donate</a></nav></div>`;
 if(f)f.innerHTML=`<div class="wrap"><div><a class="brand" href="index.html"><img src="logo.png" alt="">Better Lab</a><p>Neuropsychology research at Your University.<br>Room 000, Psychology Building, City.</p><p>betterlab@university.edu</p></div><div><h3>Explore</h3>${pages.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div><div><h3>Take part</h3><a href="get-involved.html#participate">Join a study</a><a href="get-involved.html#join">Work with us</a><a href="get-involved.html#donate">Donate</a></div><p class="fine">© 2026 Better Lab. Placeholder details shown until the real ones are added.</p></div>`;
-/* layered mountain scene in the logo's palette */
-const scene=()=>`<svg class="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03455f"/><stop offset=".7" stop-color="#0d6e96"/><stop offset="1" stop-color="#3ba2bc"/></linearGradient>
-<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fb0"/><stop offset="1" stop-color="#11648a"/></linearGradient>
-<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a3e"/><stop offset="1" stop-color="#7b461a"/></linearGradient></defs>
-<rect width="1200" height="560" fill="url(#sky)"/>
-<g class="drift" fill="#fff" opacity=".12"><ellipse cx="820" cy="110" rx="140" ry="18"/><ellipse cx="1010" cy="160" rx="90" ry="12"/><ellipse cx="700" cy="180" rx="70" ry="10"/></g>
-<path d="M380 560 L560 400 L760 210 L860 300 L960 170 L1200 380 L1200 560 L560 560Z" fill="url(#far)"/>
-<path d="M760 210 L720 252 L748 246 L770 262 L792 240 L812 252Z M960 170 L915 210 L945 204 L962 222 L985 200 L1010 212Z" fill="#f4f7f8"/>
-<path d="M440 560 L600 430 L840 250 L940 330 L1040 260 L1200 360 L1200 560 L600 560Z" fill="#0b5a7e"/>
-<path d="M840 250 L800 282 L826 278 L846 296 L866 276 L884 286Z M1040 260 L1010 284 L1034 282 L1050 296 L1068 280Z" fill="#e7eef0"/>
-<path d="M480 560 C620 430 760 400 880 430 C990 455 1080 400 1200 420 L1200 560Z" fill="url(#hill)"/>
-<path d="M650 560 C760 490 880 480 980 500 C1070 515 1140 480 1200 490 L1200 560Z" fill="#7b461a"/>
-<path d="M880 430 C990 455 1080 400 1200 420 L1200 432 C1080 414 990 468 880 444Z" fill="#e8a05a" opacity=".55"/>
-</svg>`;
-document.querySelectorAll('[data-scene]').forEach(el=>el.insertAdjacentHTML('afterbegin',scene()));
+/* mountain ridge drawn as a neural network: nodes fill the range, linked to their nearest neighbours */
+const NS='http://www.w3.org/2000/svg';
+const scene=()=>`<svg class="scene net" aria-hidden="true"></svg>`;
+const mk=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
+const peaks=[[.26,.48,.30],[.56,.82,.36],[.86,.62,.30],[1.05,.45,.25]];
+const ridge=u=>Math.max(...peaks.map(([c,h,w])=>h*(1-Math.abs(u-c)/w)),.14)+.012*Math.sin(u*61)+.008*Math.sin(u*137);
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const C=[[232,160,90],[59,162,188],[159,214,227],[244,247,248]];
+const col=t=>{t=Math.max(0,Math.min(1,t))*3;const i=Math.min(2,Math.floor(t));return `rgb(${mix(C[i],C[i+1],t-i)})`};
+const draw=svg=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const wide=innerWidth>860,x0=wide?W*.40:0,SW=W-x0,top=H*(wide?.12:.08);
+ const R=mk(20261202),P=[];
+ const N=Math.min(560,Math.round(SW*(H-top)/750));
+ const Y=u=>H-(H-top)*ridge(u);
+ for(let i=0;i<N;i++){const u=R(),ry=Y(u),v=Math.pow(R(),1.5);P.push([x0+u*SW,ry+(H-ry)*v,u])}
+ for(let u=0;u<=1;u+=14/SW)P.push([x0+u*SW,Y(u)+R()*4,u]);
+ const lvl=y=>1-(y-top)/(H-top);
+ const E=new Set();let lines='';
+ P.forEach((a,i)=>{
+  const d=P.map((b,j)=>[(a[0]-b[0])**2+(a[1]-b[1])**2,j]).sort((p,q)=>p[0]-q[0]).slice(1,5);
+  d.forEach(([dd,j])=>{const k=i<j?i+'-'+j:j+'-'+i;if(E.has(k)||dd>(SW*.07)**2)return;E.add(k);const b=P[j];
+   const t=lvl((a[1]+b[1])/2),hot=E.size%23==0;
+   lines+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${col(t)}" stroke-opacity="${hot?.9:(.3+t*.28).toFixed(2)}"${hot?` class="sig" style="animation-delay:${(E.size%7)*.9}s"`:''}/>`});
+ });
+ const dots=P.map(([x,y],i)=>{const t=lvl(y),r=(.8+t*1.6+(i%11==0?1.4:0)).toFixed(1);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col(t)}" fill-opacity="${(.6+t*.4).toFixed(2)}"/>`}).join('');
+ const glow=!wide?"":peaks.slice(0,3).map(([c,h])=>`<circle cx="${x0+c*SW}" cy="${H-(H-top)*h}" r="${SW*.3}" fill="url(#gl)"/>`).join('');
+ svg.innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#9fd6e3" stop-opacity=".09"/><stop offset="1" stop-color="#9fd6e3" stop-opacity="0"/></radialGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#022f42" stop-opacity="0"/><stop offset="1" stop-color="#022f42" stop-opacity=".35"/></linearGradient></defs>${glow}<g stroke-width=".8">${lines}</g>${dots}<rect width="${W}" height="${H}" fill="url(#fade)"/>`;
+};
+document.querySelectorAll('[data-scene]').forEach(el=>{el.insertAdjacentHTML('afterbegin',scene());const svg=el.querySelector('svg.net');new ResizeObserver(()=>draw(svg)).observe(svg)});
 }

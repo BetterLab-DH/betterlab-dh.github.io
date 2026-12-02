@@ -43,14 +43,14 @@ p{margin:0 0 14px;max-width:68ch}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.p:hover{color:#fff;filter:brightness(.92)}
 /* hero */
-.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero{position:relative;background:radial-gradient(120% 90% at 75% 20%,#0b5f84 0%,#03455f 55%,#022f42 100%);color:#fff;overflow:hidden}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(560px,72vh)}
 .hero .lede{color:#cfe4ec;margin-top:18px}
 .hero .kick{font-weight:600;color:#9fd6e3;margin-bottom:14px}
 .hero .btn:not(.p){color:#fff}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .hero.small .wrap{min-height:300px;grid-template-columns:minmax(0,1fr)}
-.hero.small .scene{opacity:.9}
+.hero.small .scene{opacity:1}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:24px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
@@ -113,4 +113,4 @@ p{margin:0 0 14px;max-width:68ch}
 .site-f .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:14px;color:#9fbfcc}
 @media(max-width:860px){.hero .wrap,.split,.pi{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0;padding-bottom:200px}.hero.small .wrap{padding-bottom:150px}.scene{top:auto;height:230px}.hero.small .scene{height:170px}.site-f .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.site-f .wrap>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr);gap:4px}.nav a{padding:8px 10px;font-size:15px}.brand{font-size:19px}}
-@media(prefers-reduced-motion:no-preference){.scene .drift{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-30px)}}}
+@media(prefers-reduced-motion:no-preference){.scene .sig{animation:sig 6s ease-in-out infinite}@keyframes sig{0%,100%{stroke-opacity:.15}50%{stroke-opacity:1}}}
