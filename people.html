@@ -11,35 +11,67 @@
 <header class="site-h" id="site-h"></header>
 <main>
 <section class="hero small band" data-scene>
- <div class="wrap"><div><h1>People</h1><p class="lede">The faculty and trainees of Better Lab.</p></div></div>
+ <div class="wrap"><div><h1>People</h1><p class="lede">The faculty and trainees of Better Lab. Select anyone to read their bio.</p></div></div>
 </section>
 <section class="band">
  <div class="wrap">
-  <div class="pi">
-   <div class="av photo"><img src="img/lichtenstein.jpg" alt="Jonathan Lichtenstein" width="600" height="600"></div>
-   <div><p class="r" style="color:var(--sea);font-weight:700;margin-bottom:6px">Director</p><h2 style="margin-bottom:12px">Jonathan Lichtenstein, PsyD, MBA</h2><p class="mute">A short biography will go here.</p></div>
-  </div>
+  <div id="director"></div>
   <div id="team" style="margin-top:56px"></div>
  </div>
 </section>
+<dialog id="bio" aria-labelledby="bio-name">
+ <button class="x" type="button" aria-label="Close">×</button>
+ <div class="bio-in">
+  <div class="av" id="bio-av"></div>
+  <div><p class="r" id="bio-role"></p><h2 id="bio-name"></h2><p class="cred" id="bio-cred"></p><div id="bio-text"></div></div>
+ </div>
+</dialog>
 </main>
 <footer class="site-f band" id="site-f"></footer>
 <script src="site.js"></script>
 <script>
 {
+/* Each person: name, credentials, photo (in img/, or '' for initials), bio (paragraphs separated by a blank line, or '' for none yet) */
+const director={name:'Jonathan Lichtenstein',cred:'PsyD, MBA',img:'img/lichtenstein.jpg',role:'Director',bio:''};
 const groups=[
- ['Faculty',[['Erica Krapf','PhD, ABPP-CN','img/krapf.jpg'],['Toni Curry','PhD, NCSP','img/curry.jpg'],['Jennifer Amato','PsyD','img/amato.jpg']]],
- ['Postdoctoral fellows',[['Lauren Bandel','PhD'],['Kelsey Pscheid','PhD'],["Molly O'Reilly",'PsyD'],['Fletcher Nelson','PsyD']]],
- ['Intern',[['Darian Weaver','MA']]],
- ['Graduate students',[['Emani Dixon-Younger',''],['Paul Kretzmer',''],['Cara Sczuroski','']]],
- ['Medical students',[['Yasmine Mahmoudieh','']]],
- ['Undergraduate students',[['Ava Tillman-Schwartz','']]]];
-/* to add a photo, put it in img/ and add its path as a third item, e.g. ['Erica Krapf','PhD, ABPP-CN','img/krapf.jpg'] */
+ ['Faculty',[
+  {name:'Erica Krapf',cred:'PhD, ABPP-CN',img:'img/krapf.jpg',bio:''},
+  {name:'Toni Curry',cred:'PhD, NCSP',img:'img/curry.jpg',bio:''},
+  {name:'Jennifer Amato',cred:'PsyD',img:'img/amato.jpg',bio:''}]],
+ ['Postdoctoral fellows',[
+  {name:'Lauren Bandel',cred:'PhD',img:'',bio:''},
+  {name:'Kelsey Pscheid',cred:'PhD',img:'',bio:''},
+  {name:"Molly O'Reilly",cred:'PsyD',img:'',bio:''},
+  {name:'Fletcher Nelson',cred:'PsyD',img:'',bio:''}]],
+ ['Intern',[{name:'Darian Weaver',cred:'MA',img:'',bio:''}]],
+ ['Graduate students',[
+  {name:'Emani Dixon-Younger',cred:'',img:'',bio:''},
+  {name:'Paul Kretzmer',cred:'',img:'',bio:''},
+  {name:'Cara Sczuroski',cred:'',img:'',bio:''}]],
+ ['Medical students',[{name:'Yasmine Mahmoudieh',cred:'',img:'',bio:''}]],
+ ['Undergraduate students',[{name:'Ava Tillman-Schwartz',cred:'',img:'',bio:''}]]];
 const cols=['#0d6e96','#7b461a','#3ba2bc','#03455f','#c08a3e'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
-let k=0;
-document.getElementById('team').innerHTML=groups.map(([g,ps])=>`<h3 class="group">${esc(g)}</h3><div class="people">${ps.map(([n,cred,img])=>`<div class="person"><div class="av${img?' photo':''}" style="background:${cols[k++%cols.length]}">${img?`<img src="${esc(img)}" alt="${esc(n)}">`:esc(ini(n))}</div><h3>${esc(n)}</h3>${cred?`<p class="r">${esc(cred)}</p>`:''}</div>`).join('')}</div>`).join('');
+const all=[];let k=0;
+const av=(p,extra='')=>`<span class="av${p.img?' photo':''}${extra}" style="background:${p.col}">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(ini(p.name))}</span>`;
+director.col=cols[3];all.push(director);
+groups.forEach(([g,ps])=>ps.forEach(p=>{p.role=g=='Faculty'?'Faculty':g.replace(/s$/,'');p.col=cols[k++%cols.length];all.push(p)}));
+const card=(p,i)=>`<button type="button" class="person" data-i="${i}" aria-haspopup="dialog">${av(p)}<span class="pn">${esc(p.name)}</span>${p.cred?`<span class="r">${esc(p.cred)}</span>`:''}<span class="more">View bio</span></button>`;
+document.getElementById('director').innerHTML=`<button type="button" class="pi person" data-i="0" aria-haspopup="dialog">${av(director)}<span><span class="r" style="display:block;font-weight:700;margin-bottom:6px">Director</span><span class="pn big">${esc(director.name)}, ${esc(director.cred)}</span><span class="more">View bio</span></span></button>`;
+document.getElementById('team').innerHTML=groups.map(([g,ps])=>`<h3 class="group">${esc(g)}</h3><div class="people">${ps.map(p=>card(p,all.indexOf(p))).join('')}</div>`).join('');
+const dlg=document.getElementById('bio');
+const open=i=>{const p=all[i];
+ const a=document.getElementById('bio-av');a.className='av'+(p.img?' photo':'');a.style.background=p.col;a.innerHTML=p.img?`<img src="${esc(p.img)}" alt="">`:esc(ini(p.name));
+ document.getElementById('bio-role').textContent=p.role;
+ document.getElementById('bio-name').textContent=p.name;
+ document.getElementById('bio-cred').textContent=p.cred;
+ document.getElementById('bio-text').innerHTML=p.bio?p.bio.split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p class="mute">Bio coming soon.</p>';
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button.person');if(b)open(+b.dataset.i)});
+dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 }
 </script>
 </body>

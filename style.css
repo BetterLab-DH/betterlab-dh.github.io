@@ -133,3 +133,23 @@ p{margin:0 0 14px;max-width:68ch}
 .gives p{color:#fbe8d6;margin-bottom:16px}
 .gives b{color:#fff}
 .amounts{margin-bottom:6px}
+/* clickable people + bio pop-out */
+button.person{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block;width:100%}
+button.person .av{transition:transform .2s,box-shadow .2s}
+button.person:hover .av,button.person:focus-visible .av{transform:scale(1.04);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--acc)}
+.person .pn{display:block;font-weight:800;font-size:20px;line-height:1.25;margin-bottom:4px}
+.person .pn.big{font-size:clamp(26px,3.2vw,36px);margin-bottom:8px}
+.person .r{display:block;color:var(--sea);font-weight:600;font-size:15.5px}
+.person .more{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--acc);opacity:.85}
+button.person:hover .more{text-decoration:underline;opacity:1}
+button.pi{display:grid}
+dialog#bio{border:0;border-radius:22px;padding:0;max-width:min(760px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog#bio::backdrop{background:rgba(2,47,66,.6);backdrop-filter:blur(3px)}
+.bio-in{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;padding:36px;align-items:start}
+.bio-in .av{max-width:200px;font-size:48px;margin:0;border-bottom:0}
+.bio-in .r{color:var(--sea);font-weight:700;margin:0 0 4px}
+.bio-in h2{margin:0 0 4px}
+.bio-in .cred{color:var(--mute);font-weight:600;margin-bottom:16px}
+dialog#bio .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){dialog#bio[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}}
+@media(max-width:600px){.bio-in{grid-template-columns:minmax(0,1fr);padding:28px 22px}.bio-in .av{max-width:140px}}
