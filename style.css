@@ -130,3 +130,6 @@ p{margin:0 0 14px;max-width:68ch}
 .better::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.08em;background:currentColor;border-radius:2px;opacity:.7}
 .site-f a.brand{display:flex}
 .site-f .fine{max-width:none}
+.gives p{color:#fbe8d6;margin-bottom:16px}
+.gives b{color:#fff}
+.amounts{margin-bottom:6px}

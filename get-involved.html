@@ -27,20 +27,16 @@
  <div class="wrap split">
   <div>
    <h2>Support Better Lab</h2>
-   <p class="lede">Donations go directly to the lab through the university's giving office and are usually tax-deductible.</p>
+   <p class="lede">Public research funding is harder to come by than ever. Your gift helps us keep doing meaningful work.</p>
    <div class="amounts" id="amts" role="group" aria-label="Gift amount"></div>
-   <p class="impact" id="impact" aria-live="polite"></p>
    <div class="btns"><a class="btn p" href="#donate" id="giveBtn">Give now</a><a class="btn" href="mailto:SportsNeuropsychology@Hitchcock.org">Talk to us about a gift</a></div>
-   <p class="note" style="color:#fbe8d6;margin-top:14px">The Give now button will link to your university's donation page once you have the address.</p>
+   <p class="note" style="color:#fbe8d6;margin-top:14px">The Give now button will link to the giving page once we have the address.</p>
   </div>
-  <div>
-   <h3>Where your gift goes</h3>
-   <ul style="padding-left:20px;margin:0">
-    <li>Travel and thank-you payments for participants</li>
-    <li>Summer research placements for students</li>
-    <li>Assessment tools and equipment</li>
-    <li>Free community talks on brain health</li>
-   </ul>
+  <div class="gives">
+   <h3>What your gift supports</h3>
+   <p><b>Meaningful research.</b> Donations help us carry out research that matters and keep projects moving in a very challenging public funding environment.</p>
+   <p><b>Our learners.</b> Gifts protect time for the trainees in our lab to contribute to research.</p>
+   <p><b>The neuropsychologists of the future.</b> Together, this builds the foundation for the next generation of our field.</p>
   </div>
  </div>
 </section>
@@ -49,10 +45,10 @@
 <script src="site.js"></script>
 <script>
 {
-const A=[[25,'covers travel for one participant visit.'],[100,'funds a full assessment session for a study volunteer.'],[250,'supports a week of a student summer placement.'],[1000,'buys a licence for a standard assessment tool.']];
-const box=document.getElementById('amts'),im=document.getElementById('impact');
-let s=1;
-const show=()=>{box.innerHTML=A.map(([a],i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==s}">$${a}</button>`).join('');im.textContent=`A gift of $${A[s][0]} ${A[s][1]}`;};
+const A=['$100','$500','$1,000','$5,000'];
+const box=document.getElementById('amts');
+let s=0;
+const show=()=>{box.innerHTML=A.map((a,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==s}">${a}</button>`).join('');};
 box.addEventListener('click',e=>{const b=e.target.closest('button');if(b){s=+b.dataset.i;show()}});
 show();
 }
