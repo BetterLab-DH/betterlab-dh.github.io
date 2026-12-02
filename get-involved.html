@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get involved · Better Lab</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-h" id="site-h"></header>
+<main>
+<section class="hero small band" data-scene>
+ <div class="wrap"><div><h1>Get involved</h1><p class="lede">Take part in a study, work with us, or support the lab with a gift.</p></div></div>
+</section>
+<section class="band" id="participate">
+ <div class="wrap split">
+  <div>
+   <h2>Take part in a study</h2>
+   <p>We are looking for volunteers of many ages and backgrounds, both with and without a neurological condition. Sessions involve puzzles, memory games and questionnaires, and you can stop at any time.</p>
+   <ol class="steps" style="margin-top:24px">
+    <li><h3>Get in touch</h3><p class="mute">Email us or call, and tell us a little about yourself.</p></li>
+    <li><h3>Check you are a fit</h3><p class="mute">A short phone call to match you with a study and answer your questions.</p></li>
+    <li><h3>Visit the lab</h3><p class="mute">Most visits take one to two hours. Travel costs are covered and many studies offer a thank-you payment.</p></li>
+   </ol>
+   <div class="btns"><a class="btn p" href="mailto:betterlab@university.edu">Email the lab</a><a class="btn" href="projects.html">See recruiting studies</a></div>
+   <p class="note" style="margin-top:12px">betterlab@university.edu</p>
+  </div>
+  <div class="card faq">
+   <h3>Common questions</h3>
+   <details><summary>Is it safe?</summary><p class="mute">Our studies use paper, computer and conversation-based tasks. Every study is approved by the university's ethics board.</p></details>
+   <details><summary>Will my information be private?</summary><p class="mute">Yes. Your data is stored securely and reported without your name.</p></details>
+   <details><summary>Do I need a diagnosis?</summary><p class="mute">No. Many studies need people without any condition too.</p></details>
+   <details><summary>Can I bring someone with me?</summary><p class="mute">Of course. Family members and carers are welcome.</p></details>
+  </div>
+ </div>
+</section>
+<section class="band alt" id="join">
+ <div class="wrap">
+  <h2>Work with us</h2>
+  <div class="cards">
+   <div class="card"><h3>Prospective PhD students</h3><p class="mute">Send a CV, transcript and a short note about the questions you would like to explore.</p></div>
+   <div class="card"><h3>Undergraduate volunteers</h3><p class="mute">Gain research experience helping with data collection and analysis, usually for a few hours a week.</p></div>
+   <div class="card"><h3>Clinical and research partners</h3><p class="mute">We welcome collaborations with clinics, hospitals and community groups.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band give-band" id="donate">
+ <div class="wrap split">
+  <div>
+   <h2>Support Better Lab</h2>
+   <p class="lede">Donations go directly to the lab through the university's giving office and are usually tax-deductible.</p>
+   <div class="amounts" id="amts" role="group" aria-label="Gift amount"></div>
+   <p class="impact" id="impact" aria-live="polite"></p>
+   <div class="btns"><a class="btn p" href="#donate" id="giveBtn">Give now</a><a class="btn" href="mailto:betterlab@university.edu">Talk to us about a gift</a></div>
+   <p class="note" style="color:#fbe8d6;margin-top:14px">The Give now button will link to your university's donation page once you have the address.</p>
+  </div>
+  <div>
+   <h3>Where your gift goes</h3>
+   <ul style="padding-left:20px;margin:0">
+    <li>Travel and thank-you payments for participants</li>
+    <li>Summer research placements for students</li>
+    <li>Assessment tools and equipment</li>
+    <li>Free community talks on brain health</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="site-f band" id="site-f"></footer>
+<script src="site.js"></script>
+<script>
+{
+const A=[[25,'covers travel for one participant visit.'],[100,'funds a full assessment session for a study volunteer.'],[250,'supports a week of a student summer placement.'],[1000,'buys a licence for a standard assessment tool.']];
+const box=document.getElementById('amts'),im=document.getElementById('impact');
+let s=1;
+const show=()=>{box.innerHTML=A.map(([a],i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==s}">$${a}</button>`).join('');im.textContent=`A gift of $${A[s][0]} ${A[s][1]}`;};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b){s=+b.dataset.i;show()}});
+show();
+}
+</script>
+</body>
+</html>

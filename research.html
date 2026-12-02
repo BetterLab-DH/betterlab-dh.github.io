@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Better Lab</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-h" id="site-h"></header>
+<main>
+<section class="hero small band" data-scene>
+ <div class="wrap"><div><h1>Research</h1><p class="lede">Our publications, newest first. Search by title, author or journal, or pick a year.</p></div></div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <div class="tools"><input id="q" type="search" placeholder="Search publications" aria-label="Search publications"><div id="yrs" style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by year"></div></div>
+  <p class="mute" id="count" aria-live="polite"></p>
+  <ul class="list" id="pubs"></ul>
+  <p class="note" style="margin-top:24px">Placeholder entries. A full list can also link to <a href="https://scholar.google.com/">Google Scholar</a>.</p>
+ </div>
+</section>
+</main>
+<footer class="site-f band" id="site-f"></footer>
+<script src="site.js"></script>
+<script>
+{
+const pubs=[
+ [2026,'Memory outcomes in the first year after mild traumatic brain injury','Example A, Placeholder S, Sample J','Journal of Neuropsychology'],
+ [2026,'A brief screening tool for attention problems in older adults','Sample J, Example A','Neuropsychology Review'],
+ [2025,'Sleep quality and executive function in midlife','Demo R, Placeholder S, Example A','Journal of the International Neuropsychological Society'],
+ [2025,'Normative data for a digital memory battery','Example A, Trial D, Test C','Archives of Clinical Neuropsychology'],
+ [2024,'Cognitive reserve and recovery after stroke','Example A, Former M','Neuropsychologia'],
+ [2023,'Family perspectives on cognitive rehabilitation','Former M, Example A','Neuropsychological Rehabilitation']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yrs=['All',...new Set(pubs.map(p=>p[0]))];
+const q=document.getElementById('q'),fb=document.getElementById('yrs'),pl=document.getElementById('pubs'),ct=document.getElementById('count');
+let y='All';
+const show=()=>{
+ const t=q.value.trim().toLowerCase();
+ fb.innerHTML=yrs.map(v=>`<button class="chip" type="button" data-y="${v}" aria-pressed="${v==y}">${v}</button>`).join('');
+ const r=pubs.filter(p=>(y=='All'||p[0]==y)&&(!t||p.slice(1).join(' ').toLowerCase().includes(t)));
+ ct.textContent=`${r.length} of ${pubs.length} publications`;
+ pl.innerHTML=r.length?r.map(([yr,ti,a,j])=>`<li><span class="yr">${yr}</span><div><div class="t">${esc(ti)}</div><div class="m">${esc(a)}. <em>${esc(j)}</em>.</div><div class="links"><a href="#">PDF</a><a href="#">DOI</a></div></div></li>`).join(''):'<li class="empty">No publications match that search.</li>';
+};
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){y=b.dataset.y;show()}});
+q.addEventListener('input',show);
+show();
+}
+</script>
+</body>
+</html>

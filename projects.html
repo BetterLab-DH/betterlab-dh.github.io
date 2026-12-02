@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects · Better Lab</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-h" id="site-h"></header>
+<main>
+<section class="hero small band" data-scene>
+ <div class="wrap"><div><h1>Projects</h1><p class="lede">What we are working on now, and what we have learned from past studies.</p></div></div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <div class="tools" id="pf" role="group" aria-label="Filter projects"></div>
+  <div class="proj" id="projs"></div>
+  <p class="note" style="margin-top:28px">Placeholder projects. Each can link to its own page later.</p>
+ </div>
+</section>
+</main>
+<footer class="site-f band" id="site-f"></footer>
+<script src="site.js"></script>
+<script>
+{
+const P=[
+ ['Recovering memory after concussion','Recruiting','Follows adults for a year after a mild head injury to see how memory and attention recover, and who needs extra support.','Funded by a national research council · 2025 to 2028','#0d6e96'],
+ ['Attention in healthy ageing','Recruiting','Tests a short, game-like task that could help doctors spot early attention changes in people over 60.','In partnership with a local memory clinic · 2026 to 2027','#3ba2bc'],
+ ['Sleep and thinking in midlife','Ongoing','Looks at how sleep habits relate to planning, flexibility and focus in adults aged 40 to 60.','Student-led project · 2024 to 2026','#03455f'],
+ ['Families in rehabilitation','Completed','Interviewed families about cognitive rehabilitation after stroke to design clearer support materials.','Results published in 2023','#7b461a']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=['All','Recruiting','Ongoing','Completed'];
+const fb=document.getElementById('pf'),box=document.getElementById('projs');
+let f='All';
+const show=()=>{
+ fb.innerHTML=opts.map(o=>`<button class="chip" type="button" data-f="${o}" aria-pressed="${o==f}">${o}</button>`).join('');
+ box.innerHTML=P.filter(p=>f=='All'||p[1]==f).map(([t,s,d,m,c])=>`<article class="card"><div class="top" style="background:linear-gradient(135deg,${c},#03455f)"></div><div class="body"><span class="pill${s=='Recruiting'?' rec':''}">${esc(s)}</span><h3>${esc(t)}</h3><p class="mute">${esc(d)}</p><p class="meta">${esc(m)}</p>${s=='Recruiting'?'<a class="go" style="font-weight:700;color:var(--sea);margin-top:8px" href="get-involved.html#participate">Take part</a>':''}</div></article>`).join('');
+};
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;show()}});
+show();
+}
+</script>
+</body>
+</html>

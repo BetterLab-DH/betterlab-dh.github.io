@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People · Better Lab</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-h" id="site-h"></header>
+<main>
+<section class="hero small band" data-scene>
+ <div class="wrap"><div><h1>People</h1><p class="lede">The researchers, clinicians and students of Better Lab.</p></div></div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <div class="pi">
+   <div class="av" style="background:var(--deep)">AE</div>
+   <div><p class="r" style="color:var(--sea);font-weight:700;margin-bottom:6px">Principal investigator</p><h2 style="margin-bottom:12px">Dr Alex Example</h2><p>A short biography goes here: training, clinical background, research interests and what drew them to neuropsychology. Two short paragraphs reads well.</p><p class="links"><a href="mailto:alex@university.edu">Email</a><a href="research.html">Publications</a></p></div>
+  </div>
+  <div id="team" style="margin-top:48px"></div>
+  <p class="note" style="margin-top:32px">Placeholder names. Real photos can replace the initials.</p>
+ </div>
+</section>
+</main>
+<footer class="site-f band" id="site-f"></footer>
+<script src="site.js"></script>
+<script>
+{
+const team=[
+ ['Postdoctoral researchers',[['Dr Sam Placeholder','Postdoctoral fellow','Memory and brain injury']]],
+ ['Graduate students',[['Jordan Sample','PhD student','Attention in ageing'],['Riley Demo','PhD student','Executive function'],['Taylor Model','MSc student','Sleep and cognition']]],
+ ['Research staff',[['Casey Test','Research coordinator','Participant recruitment'],['Drew Trial','Psychometrist','Assessment']]],
+ ['Alumni',[['Morgan Former','Now at Another University','PhD 2025']]]];
+const cols=['#0d6e96','#03455f','#3ba2bc','#7b461a','#c08a3e'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>n.replace(/^Dr /,'').split(' ').map(w=>w[0]).join('');
+let k=0;
+document.getElementById('team').innerHTML=team.map(([g,ps])=>`<h3 class="group">${esc(g)}</h3><div class="people">${ps.map(([n,r,f])=>`<div class="person"><div class="av" style="background:${cols[k++%cols.length]}">${esc(ini(n))}</div><h3>${esc(n)}</h3><p class="r">${esc(r)}</p><p class="mute">${esc(f)}</p></div>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
