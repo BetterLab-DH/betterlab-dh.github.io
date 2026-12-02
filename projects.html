@@ -26,17 +26,17 @@
 <script>
 {
 const P=[
- ['Recovering memory after concussion','Recruiting','Follows adults for a year after a mild head injury to see how memory and attention recover, and who needs extra support.','Funded by a national research council · 2025 to 2028','#0d6e96'],
- ['Attention in healthy ageing','Recruiting','Tests a short, game-like task that could help doctors spot early attention changes in people over 60.','In partnership with a local memory clinic · 2026 to 2027','#3ba2bc'],
+ ['Recovering memory after concussion','Ongoing','Follows adults for a year after a mild head injury to see how memory and attention recover, and who needs extra support.','Funded by a national research council · 2025 to 2028','#0d6e96'],
+ ['Attention in healthy ageing','Ongoing','Tests a short, game-like task that could help doctors spot early attention changes in people over 60.','In partnership with a local memory clinic · 2026 to 2027','#3ba2bc'],
  ['Sleep and thinking in midlife','Ongoing','Looks at how sleep habits relate to planning, flexibility and focus in adults aged 40 to 60.','Student-led project · 2024 to 2026','#03455f'],
  ['Families in rehabilitation','Completed','Interviewed families about cognitive rehabilitation after stroke to design clearer support materials.','Results published in 2023','#7b461a']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const opts=['All','Recruiting','Ongoing','Completed'];
+const opts=['All','Ongoing','Ongoing','Completed'];
 const fb=document.getElementById('pf'),box=document.getElementById('projs');
 let f='All';
 const show=()=>{
  fb.innerHTML=opts.map(o=>`<button class="chip" type="button" data-f="${o}" aria-pressed="${o==f}">${o}</button>`).join('');
- box.innerHTML=P.filter(p=>f=='All'||p[1]==f).map(([t,s,d,m,c])=>`<article class="card"><div class="top" style="background:linear-gradient(135deg,${c},#03455f)"></div><div class="body"><span class="pill${s=='Recruiting'?' rec':''}">${esc(s)}</span><h3>${esc(t)}</h3><p class="mute">${esc(d)}</p><p class="meta">${esc(m)}</p>${s=='Recruiting'?'<a class="go" style="font-weight:700;color:var(--sea);margin-top:8px" href="get-involved.html#participate">Take part</a>':''}</div></article>`).join('');
+ box.innerHTML=P.filter(p=>f=='All'||p[1]==f).map(([t,s,d,m,c])=>`<article class="card"><div class="top" style="background:linear-gradient(135deg,${c},#03455f)"></div><div class="body"><span class="pill${s=='Recruiting'?' rec':''}">${esc(s)}</span><h3>${esc(t)}</h3><p class="mute">${esc(d)}</p><p class="meta">${esc(m)}</p></div></article>`).join('');
 };
 fb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;show()}});
 show();
