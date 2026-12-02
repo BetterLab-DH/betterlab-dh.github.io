@@ -128,3 +128,5 @@ p{margin:0 0 14px;max-width:68ch}
 .tagline span+span{margin-top:.2em}
 .better{font-style:normal;color:#f3b77a;position:relative;white-space:nowrap}
 .better::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.08em;background:currentColor;border-radius:2px;opacity:.7}
+.site-f a.brand{display:flex}
+.site-f .fine{max-width:none}
