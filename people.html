@@ -11,7 +11,7 @@
 <header class="site-h" id="site-h"></header>
 <main>
 <section class="hero small band" data-scene>
- <div class="wrap"><div><h1>People</h1><p class="lede">The faculty of Better Lab.</p></div></div>
+ <div class="wrap"><div><h1>People</h1><p class="lede">The faculty and trainees of Better Lab.</p></div></div>
 </section>
 <section class="band">
  <div class="wrap">
@@ -19,8 +19,7 @@
    <div class="av photo"><img src="img/lichtenstein.jpg" alt="Jonathan Lichtenstein" width="600" height="600"></div>
    <div><p class="r" style="color:var(--sea);font-weight:700;margin-bottom:6px">Director</p><h2 style="margin-bottom:12px">Jonathan Lichtenstein, PsyD, MBA</h2><p class="mute">A short biography will go here.</p></div>
   </div>
-  <h3 class="group" style="margin-top:56px">Faculty</h3>
-  <div class="people" id="team"></div>
+  <div id="team" style="margin-top:56px"></div>
  </div>
 </section>
 </main>
@@ -28,11 +27,19 @@
 <script src="site.js"></script>
 <script>
 {
-const team=[['Erica Krapf','PhD, ABPP-CN',''],['Toni Curry','PhD, NCSP',''],['Jennifer Amato','PsyD','']];
-const cols=['#0d6e96','#7b461a','#3ba2bc'];
+const groups=[
+ ['Faculty',[['Erica Krapf','PhD, ABPP-CN'],['Toni Curry','PhD, NCSP'],['Jennifer Amato','PsyD']]],
+ ['Postdoctoral fellows',[['Lauren Bandel','PhD'],['Kelsey Pscheid','PhD'],["Molly O'Reilly",'PsyD'],['Fletcher Nelson','PsyD']]],
+ ['Intern',[['Darian Weaver','MA']]],
+ ['Graduate students',[['Emani Dixon-Younger',''],['Paul Kretzmer',''],['Cara Sczuroski','']]],
+ ['Medical students',[['Yasmine Mahmoudieh','']]],
+ ['Undergraduate students',[['Ava Tillman-Schwartz','']]]];
+/* to add a photo, put it in img/ and add its path as a third item, e.g. ['Erica Krapf','PhD, ABPP-CN','img/krapf.jpg'] */
+const cols=['#0d6e96','#7b461a','#3ba2bc','#03455f','#c08a3e'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
-document.getElementById('team').innerHTML=team.map(([n,cred,img],i)=>`<div class="person"><div class="av${img?' photo':''}" style="background:${cols[i%cols.length]}">${img?`<img src="${esc(img)}" alt="${esc(n)}">`:esc(ini(n))}</div><h3>${esc(n)}</h3><p class="r">${esc(cred)}</p></div>`).join('');
+let k=0;
+document.getElementById('team').innerHTML=groups.map(([g,ps])=>`<h3 class="group">${esc(g)}</h3><div class="people">${ps.map(([n,cred,img])=>`<div class="person"><div class="av${img?' photo':''}" style="background:${cols[k++%cols.length]}">${img?`<img src="${esc(img)}" alt="${esc(n)}">`:esc(ini(n))}</div><h3>${esc(n)}</h3>${cred?`<p class="r">${esc(cred)}</p>`:''}</div>`).join('')}</div>`).join('');
 }
 </script>
 </body>
