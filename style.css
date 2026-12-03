@@ -170,3 +170,11 @@ dialog#bio{max-height:calc(100vh - 32px);overflow:auto}
 .chips a:hover{background:var(--sea);color:#fff}
 #publications .tools input,#publications .sel{background:var(--bg)}
 .areas{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.proj{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.proj-card .top{height:auto;min-height:96px;display:flex;align-items:flex-end;padding:18px 24px}
+.proj-card .kicker{color:#fff;font-size:15px;font-weight:700}
+.proj-card h3{font-size:22px;margin-bottom:16px}
+.proj-card .lbl{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 8px}
+.ilist{list-style:none;margin:0;padding:0}
+.ilist li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--line);font-weight:600}
+.ilist li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
