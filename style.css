@@ -163,3 +163,10 @@ dialog#bio{max-height:calc(100vh - 32px);overflow:auto}
 @media(max-width:860px){.hero-logo{width:min(240px,60vw);justify-self:start}.hero.small .hero-logo{display:none}.hero.small .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-bottom:40px}.hero .scene{opacity:.3}}
 .hero.small .scene{opacity:.45}
 @media(max-width:860px){.hero .wrap:has(.tagline){grid-template-columns:minmax(0,1fr)}.hero .scene,.hero.small .scene{opacity:.3}}
+.area{position:relative;padding-top:30px}
+.area .stripe{position:absolute;top:0;left:26px;width:44px;height:5px;border-radius:0 0 4px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:8px 0 34px}
+.chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--soft);color:var(--sea);font-weight:600;font-size:15px;text-decoration:none}
+.chips a:hover{background:var(--sea);color:#fff}
+#publications .tools input,#publications .sel{background:var(--bg)}
+.areas{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
