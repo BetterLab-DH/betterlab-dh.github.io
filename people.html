@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>People · Better Lab</title>
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css?v=1796311071">
+<link rel="stylesheet" href="style.css?v=1796402335">
 </head>
 <body>
 <header class="site-h" id="site-h"></header>
@@ -15,8 +15,7 @@
 </section>
 <section class="band">
  <div class="wrap">
-  <div id="director"></div>
-  <div id="team" style="margin-top:56px"></div>
+  <div id="team"></div>
  </div>
 </section>
 <dialog id="bio" aria-labelledby="bio-name">
@@ -28,13 +27,14 @@
 </dialog>
 </main>
 <footer class="site-f band" id="site-f"></footer>
-<script src="site.js?v=1796311071"></script>
+<script src="site.js?v=1796402328"></script>
 <script>
 {
 /* Each person: name, credentials, photo (in img/, or '' for initials), bio (paragraphs separated by a blank line, or '' for none yet) */
-const director={name:'Jonathan Lichtenstein',cred:'PsyD, MBA',img:'img/lichtenstein.jpg',role:'Director',bio:"Dr. Lichtenstein is an Associate Professor of Psychiatry, Pediatrics, and The Dartmouth Institute for Health Policy and Clinical Practice at the Geisel School of Medicine. He is the Lead Neuropsychologist for Dartmouth Health, the Director of Neuropsychological Services at Dartmouth-Hitchcock Medical Center, and the Associate Director of Clinical Neuropsychological Training. Dr. Lichtenstein runs the Pediatric Neuropsychology and Sports Neuropsychology services at DHMC.\n\nHe is consultant to concussion management programs at middle schools, high schools, and colleges in New Hampshire, and is the Team Neuropsychologist for Dartmouth College Athletics. Dr. Lichtenstein is part of the Big Ten-Ivy League Epidemiology of Concussion Study, serving as Site Co-PI. His work in concussion management has extended from the youth to the professional level. He was the principal investigator and clinical director of Concussion Chalk Talk, a federally-funded school-based concussion management program, which places an emphasis on return to learn and changing the concussion culture in New Hampshire.\n\nHis research and publications in peer-reviewed journals have focused on test administration, effort, recovery, and program evaluation in concussion management. Additional areas of research include cognitive development of children with HIV, central auditory processing and cognition, performance validity testing in children, and supported employment for individuals with disabilities."};
+const director={name:'Jonathan Lichtenstein',cred:'PsyD, MBA',img:'img/lichtenstein.jpg',role:'Director',title:'Director',bio:"Dr. Lichtenstein is an Associate Professor of Psychiatry, Pediatrics, and The Dartmouth Institute for Health Policy and Clinical Practice at the Geisel School of Medicine. He is the Lead Neuropsychologist for Dartmouth Health, the Director of Neuropsychological Services at Dartmouth-Hitchcock Medical Center, and the Associate Director of Clinical Neuropsychological Training. Dr. Lichtenstein runs the Pediatric Neuropsychology and Sports Neuropsychology services at DHMC.\n\nHe is consultant to concussion management programs at middle schools, high schools, and colleges in New Hampshire, and is the Team Neuropsychologist for Dartmouth College Athletics. Dr. Lichtenstein is part of the Big Ten-Ivy League Epidemiology of Concussion Study, serving as Site Co-PI. His work in concussion management has extended from the youth to the professional level. He was the principal investigator and clinical director of Concussion Chalk Talk, a federally-funded school-based concussion management program, which places an emphasis on return to learn and changing the concussion culture in New Hampshire.\n\nHis research and publications in peer-reviewed journals have focused on test administration, effort, recovery, and program evaluation in concussion management. Additional areas of research include cognitive development of children with HIV, central auditory processing and cognition, performance validity testing in children, and supported employment for individuals with disabilities."};
 const groups=[
  ['Faculty',[
+  director,
   {name:'Erica Krapf',cred:'PhD, ABPP-CN',img:'img/krapf.jpg',bio:"As a pediatric neuropsychologist, Dr. Krapf sees her role as helping children and families understand how the brain works. The brain is like a puzzle. She looks at medical history, social experiences, and how a patient thinks to ensure that all the pieces of the puzzle fit together. Her goal is to work with families to find answers and support that help children do their best at home and school. Dr. Krapf believes every child is unique, and she is there to help each one reach their full potential in a caring and thoughtful way."},
   {name:'Toni Curry',cred:'PhD, NCSP',img:'img/curry.jpg',bio:"Dr. Curry is a pediatric neuropsychologist at Dartmouth Health. She serves multiple clinics focused on disorders of neurodevelopment, including autism diagnostic clinics and clinics devoted to neuropsychological assessment. She completed her internship at the Kennedy Krieger Institute, and then a one-year postdoctoral fellowship at NYU. Dr. Curry then completed her postdoctoral fellowship here at Dartmouth before continuing on with us in a faculty role. Dr. Curry earned her PhD in School Psychology from the University of Kansas. Dr. Curry is also a Nationally Certified School Psychologist."},
   {name:'Jennifer Amato',cred:'PsyD',img:'img/amato.jpg',bio:''}]],
@@ -55,10 +55,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
 const all=[];let k=0;
 const av=(p,extra='')=>`<span class="av${p.img?' photo':''}${extra}" style="background:${p.col}">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(ini(p.name))}</span>`;
-director.col=cols[3];all.push(director);
-groups.forEach(([g,ps])=>ps.forEach(p=>{p.role=g=='Faculty'?'Faculty':g.replace(/s$/,'');p.col=cols[k++%cols.length];all.push(p)}));
-const card=(p,i)=>`<button type="button" class="person" data-i="${i}" aria-haspopup="dialog">${av(p)}<span class="pn">${esc(p.name)}</span>${p.cred?`<span class="r">${esc(p.cred)}</span>`:''}<span class="more">View bio</span></button>`;
-document.getElementById('director').innerHTML=`<button type="button" class="pi person" data-i="0" aria-haspopup="dialog">${av(director)}<span><span class="r" style="display:block;font-weight:700;margin-bottom:6px">Director</span><span class="pn big">${esc(director.name)}, ${esc(director.cred)}</span><span class="more">View bio</span></span></button>`;
+groups.forEach(([g,ps])=>ps.forEach(p=>{p.role=p.title||(g=='Faculty'?'Faculty':g.replace(/s$/,''));p.col=cols[k++%cols.length];all.push(p)}));
+const card=(p,i)=>`<button type="button" class="person" data-i="${i}" aria-haspopup="dialog">${av(p)}<span class="pn">${esc(p.name)}</span>${p.title?`<span class="ttl">${esc(p.title)}</span>`:''}${p.cred?`<span class="r">${esc(p.cred)}</span>`:''}<span class="more">View bio</span></button>`;
 document.getElementById('team').innerHTML=groups.map(([g,ps])=>`<h3 class="group">${esc(g)}</h3><div class="people">${ps.map(p=>card(p,all.indexOf(p))).join('')}</div>`).join('');
 const dlg=document.getElementById('bio');
 const open=i=>{const p=all[i];
