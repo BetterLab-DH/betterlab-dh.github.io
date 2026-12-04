@@ -188,3 +188,6 @@ dialog#bio{max-height:calc(100vh - 32px);overflow:auto}
 @media(max-width:420px){.people{grid-template-columns:minmax(0,1fr)}}
 .bio-in .cred{margin-bottom:2px}
 .bio-in .r{margin:0 0 16px}
+.person{container-type:inline-size}
+.person .pn{white-space:nowrap;font-size:min(20px,7.4cqi)}
+@media(max-width:820px){.person .pn{font-size:min(20px,7.4cqi)}}
