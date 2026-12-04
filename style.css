@@ -180,5 +180,5 @@ dialog#bio{max-height:calc(100vh - 32px);overflow:auto}
 .ilist li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
 .proj{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
-.person .ttl{display:block;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:2px}
+.person .ttl{display:block;font-size:14px;font-weight:700;color:var(--acc);margin-top:2px}
 .people{align-items:start}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>People · Better Lab</title>
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css?v=1796402335">
+<link rel="stylesheet" href="style.css?v=1796402465">
 </head>
 <body>
 <header class="site-h" id="site-h"></header>
@@ -56,7 +56,7 @@ const ini=n=>n.split(' ').map(w=>w[0]).join('');
 const all=[];let k=0;
 const av=(p,extra='')=>`<span class="av${p.img?' photo':''}${extra}" style="background:${p.col}">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(ini(p.name))}</span>`;
 groups.forEach(([g,ps])=>ps.forEach(p=>{p.role=p.title||(g=='Faculty'?'Faculty':g.replace(/s$/,''));p.col=cols[k++%cols.length];all.push(p)}));
-const card=(p,i)=>`<button type="button" class="person" data-i="${i}" aria-haspopup="dialog">${av(p)}<span class="pn">${esc(p.name)}</span>${p.title?`<span class="ttl">${esc(p.title)}</span>`:''}${p.cred?`<span class="r">${esc(p.cred)}</span>`:''}<span class="more">View bio</span></button>`;
+const card=(p,i)=>`<button type="button" class="person" data-i="${i}" aria-haspopup="dialog">${av(p)}<span class="pn">${esc(p.name)}</span>${p.cred?`<span class="r">${esc(p.cred)}</span>`:''}${p.title?`<span class="ttl">${esc(p.title)}</span>`:''}<span class="more">View bio</span></button>`;
 document.getElementById('team').innerHTML=groups.map(([g,ps])=>`<h3 class="group">${esc(g)}</h3><div class="people">${ps.map(p=>card(p,all.indexOf(p))).join('')}</div>`).join('');
 const dlg=document.getElementById('bio');
 const open=i=>{const p=all[i];
